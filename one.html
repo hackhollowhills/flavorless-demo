@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>yo: gurt</title>
+  </head>
+  <body>
+    <h1>i REALLY love yo gurt!!</h1>
+    <marquee id="marquee1" scrollamount="2">
+      <h1>
+        <span>chobani!!</span>
+        <span>chobani!!</span>
+        <span>chobani!!</span>
+        <span>chobani!!</span>
+        <span>chobani!!</span>
+        <span>chobani!!</span>
+        <span>chobani!!</span>
+      </h1>
+    </marquee>
+    <details>
+      <summary>why i like chobani</summary>
+      <ul>
+        <li>it's really good</li>
+        <li>it's really good</li>
+        <li>did i mention it's really good?</li>
+        <li>it's high in protein</li>
+        <li>great snack</li>
+      </ul>
+    </details>
+    <hr />
+    <center>chobani is good i gotta put this text in the center</center>
+    <hr />
+    <p>
+      <mark>yo:</mark>
+      <em> gurt</em>
+    </p>
+    <p>
+      <mark>gurt:</mark>
+      <em> yo</em>
+    </p>
+    <button onclick="addChobani()">add chobani</button>
+    <p id="chobaniCount">Chobani Count: 0</p>
+  </body>
+  <script>
+    // this variable will keep track of how many chobani images have been added to the page
+    var chobaniCounter = 0;
+
+    // setInterval calls the provided function every 100 milliseconds
+    setInterval(function () {
+      // this function gets the current scroll amount (scroll speed) of the marquee
+      // and sets it to be 5 more than it currently is, up to a maximum of 20
+      var m = document.getElementById("marquee1");
+      var newScrollAmount = parseInt(m.scrollAmount) + 5; // get the current scroll amount, add 5 to it
+      m.scrollAmount = Math.min(20, newScrollAmount); // won't go above 20, since the minimum of 20, and any number above 20 (e.g. 21, 22, 23), is always 20
+    }, 100);
+
+    // this is the function that runs when that button is clicked.
+    function addChobani() {
+      if (chobaniCounter >= 10) {
+        // if there are 10+ chobani images already
+        // remember: the next two lines of code ONLY run if the condition is true
+        alert("chobani is good, not *THAT* good though lol 😝"); // alert displays an alert on the page. try it out and see for yourself what it looks like.
+        return; // return exits teh function, so the code below won't run
+      }
+      chobaniCounter++; // increment the counter by 1 (equivalent to chobaniCounter = chobaniCounter + 1)
+
+      // this creates a new img element as a variable.
+      // remember javascript can store html elements as values just like numbers and strings.
+      // this new img element is not yet part of the page, it's just floating around in the javascript world as a variable.
+      var img = document.createElement("img");
+
+      // set the source, width, and height of the image element we just created. this still isn't on the page yet.
+      // we're just setting attributes of the element.
+      img.src = "https://m.media-amazon.com/images/I/71n5WjmCrcL._AC_UF894,1000_QL80_.jpg";
+      img.width = 128;
+      img.height = 128;
+
+      // this line actually adds the image element to the page. it appends it to the end of the body so it will show up at the very bottom of the page.
+      document.body.appendChild(img);
+      // finally, we update the text content of the element with id "chobaniCount" (scroll up to see the element)
+      // to show the new count of how many chobani images have been added to the page
+      document.getElementById("chobaniCount").textContent = "Chobani Count: " + chobaniCounter;
+    }
+  </script>
+</html>

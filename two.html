@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>the new abnormal</title>
+  </head>
+  <body>
+    <h1>the new abnormal is <strike>one of</strike> THE greatest album of all time</h1>
+    <p>ok, maybe or maybe not. i've got no clue. but i do have a clue that i LOVE it.</p>
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkNPIrBofXkYOrDe5lQ7do4liYboCGGYwIFw&s"
+      alt="the new abnormal album cover"
+      onclick="coverClicked()"
+    />
+    <p><mark>click the cover 10 times!</mark></p>
+    <h2>scientific study to support this claim</h2>
+    <p>people dare <b>DOUBT</b> this claim and want <big>EVIDENCE</big></p>
+    <ul>
+      <li>
+        <acronym title="National Aeronautics and Space Administration">NASA (hover over me)</acronym> says it is good!
+      </li>
+    </ul>
+    <script>
+      var clickCounter = 0;
+
+      function coverClicked() {
+        clickCounter++;
+        if (clickCounter === 10) {
+          alert("you clicked the cover 10 times! you really love this album, huh? 😝");
+          alert("here's the full album on youtube for you to enjoy!!");
+          window.open("https://www.youtube.com/watch?v=jhfDq06ghfU", "_blank");
+        }
+      }
+    </script>
+  </body>
+</html>
